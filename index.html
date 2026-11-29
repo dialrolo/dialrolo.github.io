@@ -40,6 +40,7 @@ tr:last-child td{border-bottom:none}
 .tablewrap{overflow-x:auto}
 .meta{color:var(--muted);font-size:14px;margin-top:40px}
 a{color:var(--accent)}
+li ul{margin:4px 0 4px;padding-left:20px}
 </style>
 </head>
 <body>
@@ -60,9 +61,9 @@ a{color:var(--accent)}
   <div class="summary">
     <strong>요약</strong>
     <ul>
-      <li>DialRolo는 통화기록과 연락처를 <b>이 휴대폰 안에서만</b> 처리합니다.</li>
-      <li>앱에는 인터넷 권한이 없으며, 어떤 정보도 개발자나 외부 서버로 전송하지 않습니다.</li>
-      <li>광고, 분석, 추적 도구를 사용하지 않습니다.</li>
+      <li>DialRolo는 통화기록과 연락처를 <b>이 휴대폰 안에서만</b> 처리하며, 개발자나 외부 서버로 보내지 않습니다.</li>
+      <li>앱 1.5.0부터 무료로 제공하기 위해 Google AdMob 광고를 표시합니다. 광고를 위해 Google이 광고 ID 같은 기기 정보를 수집할 수 있습니다.</li>
+      <li>광고에는 통화기록, 연락처, 백업 파일의 어떤 내용도 전달되지 않습니다.</li>
       <li>개발자는 사용자의 통화기록, 연락처, 백업 파일에 접근할 수 없습니다.</li>
     </ul>
   </div>
@@ -77,8 +78,10 @@ a{color:var(--accent)}
     <tr><td>통화기록 쓰기<br>(WRITE_CALL_LOG)</td><td>백업 파일에 담긴 통화기록</td><td>사용자가 복원 화면에서 "전화 앱 통화기록에도 복원"을 선택하고 확인 창에서 [복원]을 누른 경우에만, 백업한 기록을 휴대폰 기본 전화 앱의 통화기록에 되살리기 위해. 그 외에는 시스템 통화기록을 수정하거나 삭제하지 않습니다.</td></tr>
     <tr><td>연락처 읽기<br>(READ_CONTACTS)</td><td>연락처 이름, 전화번호, 사진, 회사명, 즐겨찾기 여부</td><td>통화기록에 상대방 이름과 사진을 표시하고, 한동안 연락하지 않은 사람을 찾아 주기 위해. 연락처를 수정하거나 삭제하지 않습니다.</td></tr>
     <tr><td>알림<br>(POST_NOTIFICATIONS)</td><td>—</td><td>자동 백업 결과(성공·실패)를 알려 주기 위해</td></tr>
+    <tr><td>인터넷<br>(INTERNET, ACCESS_NETWORK_STATE)</td><td>네트워크 연결 상태</td><td>광고를 불러오기 위해. 통화기록과 연락처를 보내는 데 쓰지 않습니다.</td></tr>
+    <tr><td>광고 ID<br>(AD_ID)</td><td>기기의 광고 ID</td><td>광고 표시와 성과 측정, 부정 클릭 방지를 위해</td></tr>
   </table></div>
-  <p>권한을 허용하지 않아도 앱을 열 수 있으며, 해당 권한이 필요한 기능만 사용할 수 없습니다. 권한은 언제든 휴대폰 <b>설정 → 애플리케이션 → DialRolo → 권한</b>에서 철회할 수 있습니다.</p>
+  <p>권한을 허용하지 않아도 앱을 열 수 있으며, 해당 권한이 필요한 기능만 사용할 수 없습니다. 권한은 언제든 휴대폰 <b>설정 → 애플리케이션 → DialRolo → 권한</b>에서 철회할 수 있습니다. 인터넷과 광고 ID 권한은 설치할 때 자동으로 허용되며 따로 묻지 않습니다.</p>
 
   <h2>2. 저장 위치와 보호</h2>
   <div class="tablewrap"><table>
@@ -91,9 +94,19 @@ a{color:var(--accent)}
 
   <h2>3. 외부 전송과 제3자 제공</h2>
   <ul>
-    <li>앱은 <b>인터넷 권한을 요청하지 않으며</b>, 개발자나 외부 서버로 어떤 정보도 전송하지 않습니다.</li>
-    <li>광고, 분석, 추적, 크래시 보고 도구(SDK)를 사용하지 않습니다.</li>
-    <li>정보를 판매하거나 제3자에게 제공하지 않으며, 처리를 위탁하지 않습니다.</li>
+    <li>통화기록, 연락처, 백업 파일, 앱이 계산한 통계는 휴대폰 밖으로 전송하지 않습니다.</li>
+    <li><b>광고.</b> 앱은 Google LLC의 Google 모바일 광고 SDK(AdMob)와 사용자 메시징 플랫폼(UMP)을 사용합니다. 이 SDK는 광고 게재, 광고 성과 측정, 부정 행위 방지를 위해 다음 정보를 수집해 Google로 보냅니다. 전송은 암호화(TLS)됩니다.
+      <ul>
+        <li>IP 주소 (대략적인 위치 추정에 쓰일 수 있음)</li>
+        <li>앱 실행, 광고 조회와 탭 같은 이용 기록</li>
+        <li>비정상 종료 기록, 실행 시간 같은 진단 정보</li>
+        <li>광고 ID, 앱 세트 ID 같은 기기 식별자</li>
+      </ul>
+    </li>
+    <li>이 정보는 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>과 <a href="https://policies.google.com/technologies/partner-sites">Google이 파트너의 앱에서 얻은 정보를 사용하는 방식</a>에 따라 처리됩니다. 개발자는 이 정보를 받거나 보관하지 않으며, AdMob에서 노출·클릭 수 같은 집계 보고서만 볼 수 있습니다.</li>
+    <li><b>개인정보의 국외 이전.</b> 받는 자: Google LLC / 국가: 미국 등 Google 데이터센터가 있는 국가 / 시기와 방법: 앱에 광고가 표시될 때 인터넷으로 전송 / 항목과 목적: 위와 같음 / 보유 기간: Google 정책에 따름 / 거부 방법: 휴대폰의 인터넷 연결을 끄고 사용하면 광고가 표시되지 않고 정보도 전송되지 않습니다. 이때도 통화기록 보관과 백업·복원은 모두 쓸 수 있습니다.</li>
+    <li><b>광고 설정 바꾸기.</b> 휴대폰 설정의 개인정보 보호(또는 Google) → 광고에서 광고 ID를 재설정하거나 삭제할 수 있습니다. 유럽 경제 지역, 영국, 스위스에서는 앱 <b>설정 → 광고 개인정보 설정</b>에서 동의를 언제든 바꿀 수 있습니다.</li>
+    <li>정보를 판매하지 않습니다.</li>
     <li>백업 파일을 다른 곳으로 옮기는 것은 사용자가 직접 선택한 경우에만 이루어집니다. 사용자가 구글 드라이브 같은 클라우드 폴더를 저장 위치로 고르면, 암호화된 백업 파일이 그 서비스에 저장되며 해당 서비스의 정책이 적용됩니다.</li>
   </ul>
 
@@ -108,11 +121,11 @@ a{color:var(--accent)}
     <li>앱에 보관한 정보는 사용자가 앱을 삭제하거나 앱 데이터를 지울 때까지 휴대폰에 남습니다.</li>
     <li>휴대폰 <b>설정 → 애플리케이션 → DialRolo → 저장공간 → 데이터 삭제</b> 또는 앱 삭제로 모든 정보를 즉시 지울 수 있습니다.</li>
     <li>사용자가 다른 폴더에 저장한 백업 파일과, 전화 앱으로 복원한 통화기록은 앱을 삭제해도 남으므로 필요하면 직접 지워야 합니다.</li>
-    <li>개발자는 정보를 수집하지 않으므로 개발자 측에서 보관하거나 파기할 정보가 없습니다.</li>
+    <li>개발자는 정보를 수집하지 않으므로 개발자 측에서 보관하거나 파기할 정보가 없습니다. 광고 SDK가 Google로 보낸 정보는 Google 정책에 따라 보관됩니다.</li>
   </ul>
 
   <h2>5. 아동의 개인정보</h2>
-  <p>앱은 아동을 대상으로 하지 않으며, 아동을 포함한 누구의 정보도 수집하지 않습니다.</p>
+  <p>앱은 아동을 대상으로 하지 않습니다. 개발자는 아동을 포함한 누구의 정보도 수집하지 않습니다.</p>
 
   <h2>6. 방침의 변경</h2>
   <p>이 방침이 바뀌면 이 페이지에 게시하고 아래 시행일을 갱신합니다. 앱이 처리하는 정보의 종류나 목적이 바뀌는 경우에는 앱 업데이트 내용에도 안내합니다.</p>
@@ -121,7 +134,7 @@ a{color:var(--accent)}
   <p>개인정보 보호책임자: NMTT Co.<br>
   이메일: <a href="mailto:mcstarbig@gmail.com">mcstarbig@gmail.com</a></p>
 
-  <p class="meta">시행일: 2026년 11월 22일 · 이전 방침(2026년 4월 12일)은 광고를 포함하던 이전 버전의 앱에 해당합니다. 앱 1.1.0부터 광고가 완전히 제거되었습니다.</p>
+  <p class="meta">시행일: 2026년 11월 29일 · 이전 방침(2026년 11월 22일)은 광고가 없던 앱 1.1.0~1.4.x에 해당합니다. 앱 1.5.0부터 광고가 포함됩니다.</p>
 </section>
 
 <!-- ===================== English ===================== -->
@@ -129,9 +142,9 @@ a{color:var(--accent)}
   <div class="summary">
     <strong>Summary</strong>
     <ul>
-      <li>DialRolo processes your call log and contacts <b>only on this phone</b>.</li>
-      <li>The app has no internet permission and sends nothing to the developer or any server.</li>
-      <li>No advertising, analytics or tracking tools are used.</li>
+      <li>DialRolo processes your call log and contacts <b>only on this phone</b> and never sends them to the developer or any server.</li>
+      <li>Starting with version 1.5.0, the app shows Google AdMob ads to stay free. To serve ads, Google may collect device information such as the advertising ID.</li>
+      <li>No part of your call log, contacts or backup files is passed to ads.</li>
       <li>The developer cannot access your call log, contacts or backup files.</li>
     </ul>
   </div>
@@ -146,8 +159,10 @@ a{color:var(--accent)}
     <tr><td>Write call log<br>(WRITE_CALL_LOG)</td><td>Call records contained in your backup file</td><td>Only when you choose "Also restore to the Phone app call history" on the restore screen and tap [Restore] in the confirmation dialog, to bring backed-up records back into your phone's built-in call history. The app never otherwise changes or deletes the system call log.</td></tr>
     <tr><td>Read contacts<br>(READ_CONTACTS)</td><td>Contact name, phone number, photo, company, starred status</td><td>To show names and photos in your call history and to find people you haven't contacted for a while. The app never changes or deletes contacts.</td></tr>
     <tr><td>Notifications<br>(POST_NOTIFICATIONS)</td><td>—</td><td>To tell you whether an automatic backup succeeded or failed</td></tr>
+    <tr><td>Internet<br>(INTERNET, ACCESS_NETWORK_STATE)</td><td>Network connection status</td><td>To load ads. Never used to send your call log or contacts.</td></tr>
+    <tr><td>Advertising ID<br>(AD_ID)</td><td>The device advertising ID</td><td>To show and measure ads and prevent invalid clicks</td></tr>
   </table></div>
-  <p>You can open the app without granting these permissions; only the features that need them will be unavailable. You can revoke permissions at any time in <b>Settings → Apps → DialRolo → Permissions</b>.</p>
+  <p>You can open the app without granting these permissions; only the features that need them will be unavailable. You can revoke permissions at any time in <b>Settings → Apps → DialRolo → Permissions</b>. The internet and advertising ID permissions are granted at install and are not asked for separately.</p>
 
   <h2>2. Where data is stored and how it is protected</h2>
   <div class="tablewrap"><table>
@@ -160,9 +175,18 @@ a{color:var(--accent)}
 
   <h2>3. Transfer and sharing</h2>
   <ul>
-    <li>The app <b>does not request internet permission</b> and sends no information to the developer or any server.</li>
-    <li>No advertising, analytics, tracking or crash-reporting SDKs are used.</li>
-    <li>Information is never sold or shared with third parties, and no processing is outsourced.</li>
+    <li>Your call log, contacts, backup files and the statistics the app calculates are never sent off the phone.</li>
+    <li><b>Ads.</b> The app uses the Google Mobile Ads SDK (AdMob) and the User Messaging Platform (UMP) from Google LLC. To serve ads, measure ad performance and prevent fraud, these SDKs collect the following and send it to Google, encrypted in transit (TLS):
+      <ul>
+        <li>IP address (may be used to estimate general location)</li>
+        <li>Usage such as app launches, ad views and taps</li>
+        <li>Diagnostics such as crash logs and launch time</li>
+        <li>Device identifiers such as the advertising ID and app set ID</li>
+      </ul>
+    </li>
+    <li>Google handles this information under its <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">&ldquo;How Google uses information from sites or apps that use our services&rdquo;</a>. The developer does not receive or store it and sees only aggregate reports such as impressions and clicks in AdMob.</li>
+    <li><b>Opting out.</b> Turn off the phone's internet connection and no ads are shown and nothing is sent; keeping, backing up and restoring calls all still work. You can reset or delete the advertising ID in your phone's Settings under Privacy (or Google) → Ads. In the EEA, the UK and Switzerland you can change your consent anytime in the app under <b>Settings → Ad privacy settings</b>.</li>
+    <li>Information is never sold.</li>
     <li>Backup files leave the phone only if you choose so. If you pick a cloud folder such as Google Drive as the save location, the encrypted backup file is stored with that service under its own policy.</li>
   </ul>
 
@@ -177,11 +201,11 @@ a{color:var(--accent)}
     <li>Data kept in the app stays on your phone until you uninstall the app or clear its data.</li>
     <li>You can delete everything immediately via <b>Settings → Apps → DialRolo → Storage → Clear data</b>, or by uninstalling the app.</li>
     <li>Backup files saved to other folders, and call records restored to the Phone app, remain after uninstalling; delete them yourself if needed.</li>
-    <li>Because the developer collects nothing, there is no data held or deleted on the developer's side.</li>
+    <li>The developer collects no information, so there is nothing to retain or delete on the developer's side. Information the ads SDK sends to Google is retained under Google's policies.</li>
   </ul>
 
   <h2>5. Children</h2>
-  <p>The app is not directed at children and collects no information from anyone, including children.</p>
+  <p>The app is not directed at children. The developer collects no information from anyone, including children.</p>
 
   <h2>6. Changes</h2>
   <p>Changes to this policy will be posted on this page with an updated effective date. If the types or purposes of information the app processes change, the app's update notes will also say so.</p>
@@ -190,7 +214,7 @@ a{color:var(--accent)}
   <p>Privacy contact: NMTT Co.<br>
   Email: <a href="mailto:mcstarbig@gmail.com">mcstarbig@gmail.com</a></p>
 
-  <p class="meta">Effective date: November 22, 2026 · The previous policy (April 12, 2026) applied to an earlier version of the app that contained ads. Ads were completely removed in app version 1.1.0.</p>
+  <p class="meta">Effective date: November 29, 2026 · The previous policy (November 22, 2026) covers versions 1.1.0 to 1.4.x, which had no ads. Ads are included from version 1.5.0.</p>
 </section>
 
 <!-- ===================== 日本語 ===================== -->
@@ -198,9 +222,9 @@ a{color:var(--accent)}
   <div class="summary">
     <strong>概要</strong>
     <ul>
-      <li>DialRolo は通話履歴と連絡先を<b>この端末の中だけ</b>で処理します。</li>
-      <li>アプリにはインターネット権限がなく、開発者や外部サーバーへ情報を送信しません。</li>
-      <li>広告、分析、トラッキングのツールは使用しません。</li>
+      <li>DialRolo は通話履歴と連絡先を<b>この端末の中だけ</b>で処理し、開発者や外部サーバーへ送信しません。</li>
+      <li>アプリ 1.5.0 から、無料で提供するために Google AdMob の広告を表示します。広告の配信のため、Google が広告 ID などの端末情報を収集することがあります。</li>
+      <li>通話履歴、連絡先、バックアップファイルの内容が広告に渡されることは一切ありません。</li>
       <li>開発者はユーザーの通話履歴、連絡先、バックアップファイルにアクセスできません。</li>
     </ul>
   </div>
@@ -215,8 +239,10 @@ a{color:var(--accent)}
     <tr><td>通話履歴の書き込み<br>(WRITE_CALL_LOG)</td><td>バックアップファイルに含まれる通話履歴</td><td>復元画面で「電話アプリの通話履歴にも復元」を選び、確認画面で[復元]を押した場合に限り、バックアップした履歴を端末の標準電話アプリに戻すため。それ以外でシステムの通話履歴を変更・削除することはありません。</td></tr>
     <tr><td>連絡先の読み取り<br>(READ_CONTACTS)</td><td>連絡先の名前、電話番号、写真、会社名、お気に入り</td><td>通話履歴に相手の名前と写真を表示し、しばらく連絡していない人を見つけるため。連絡先を変更・削除することはありません。</td></tr>
     <tr><td>通知<br>(POST_NOTIFICATIONS)</td><td>—</td><td>自動バックアップの結果(成功・失敗)をお知らせするため</td></tr>
+    <tr><td>インターネット<br>(INTERNET, ACCESS_NETWORK_STATE)</td><td>ネットワークの接続状態</td><td>広告を読み込むため。通話履歴や連絡先の送信には使いません。</td></tr>
+    <tr><td>広告 ID<br>(AD_ID)</td><td>端末の広告 ID</td><td>広告の表示と効果測定、不正なクリックの防止のため</td></tr>
   </table></div>
-  <p>権限を許可しなくてもアプリは開けますが、その権限が必要な機能は使えません。権限は端末の<b>設定 → アプリ → DialRolo → 権限</b>からいつでも取り消せます。</p>
+  <p>権限を許可しなくてもアプリは開けますが、その権限が必要な機能は使えません。権限は端末の<b>設定 → アプリ → DialRolo → 権限</b>からいつでも取り消せます。インターネットと広告 ID の権限はインストール時に自動で許可され、個別には確認されません。</p>
 
   <h2>2. 保存場所と保護</h2>
   <div class="tablewrap"><table>
@@ -229,9 +255,19 @@ a{color:var(--accent)}
 
   <h2>3. 外部送信と第三者提供</h2>
   <ul>
-    <li>本アプリは<b>インターネット権限を要求せず</b>、開発者や外部サーバーへ情報を送信しません。</li>
-    <li>広告、分析、トラッキング、クラッシュレポートの SDK は使用しません。</li>
-    <li>情報を販売したり第三者に提供したりせず、処理の委託も行いません。</li>
+    <li>通話履歴、連絡先、バックアップファイル、アプリが計算した統計は端末の外へ送信しません。</li>
+    <li><b>広告。</b>本アプリは Google LLC の Google Mobile Ads SDK(AdMob)とユーザー メッセージング プラットフォーム(UMP)を使用します。これらの SDK は、広告の配信、広告効果の測定、不正行為の防止のために次の情報を収集し、Google へ送信します。送信は暗号化(TLS)されます。
+      <ul>
+        <li>IP アドレス(おおよその位置の推定に使われることがあります)</li>
+        <li>アプリの起動、広告の表示やタップなどの利用状況</li>
+        <li>クラッシュログ、起動時間などの診断情報</li>
+        <li>広告 ID、アプリセット ID などの端末識別子</li>
+      </ul>
+    </li>
+    <li>これらの情報は、<a href="https://policies.google.com/privacy">Google プライバシー ポリシー</a>と<a href="https://policies.google.com/technologies/partner-sites">Google によるパートナーのサイトやアプリから取得した情報の使用</a>に従って取り扱われます。開発者はこれらの情報を受け取ったり保管したりせず、AdMob で表示回数やクリック数などの集計レポートのみを確認できます。</li>
+    <li><b>外国にある第三者への提供。</b>提供先: Google LLC / 国: 米国など Google のデータセンターがある国 / 時期と方法: アプリに広告が表示されるときにインターネットで送信 / 項目と目的: 上記のとおり / 保存期間: Google のポリシーに従う / 拒否の方法: 端末のインターネット接続をオフにして使うと、広告は表示されず情報も送信されません。この場合も通話の保管とバックアップ・復元はすべて使えます。</li>
+    <li><b>広告の設定を変える。</b>広告 ID は端末の設定のプライバシー(または Google)→ 広告 からリセットまたは削除できます。欧州経済領域、英国、スイスでは、アプリの<b>設定 → 広告のプライバシー設定</b>からいつでも同意を変更できます。</li>
+    <li>情報を販売することはありません。</li>
     <li>バックアップファイルを他の場所へ移すのは、ユーザー自身が選んだ場合だけです。Google ドライブなどのクラウドフォルダを保存先に選んだ場合、暗号化されたバックアップファイルはそのサービスに保存され、そのサービスのポリシーが適用されます。</li>
   </ul>
 
@@ -246,11 +282,11 @@ a{color:var(--accent)}
     <li>アプリに保管した情報は、アプリを削除するかアプリのデータを消去するまで端末に残ります。</li>
     <li>端末の<b>設定 → アプリ → DialRolo → ストレージ → データを削除</b>、またはアプリの削除により、すべての情報をすぐに消去できます。</li>
     <li>他のフォルダに保存したバックアップファイルと、電話アプリに復元した通話履歴はアプリを削除しても残るため、必要に応じてご自身で削除してください。</li>
-    <li>開発者は情報を収集しないため、開発者側で保管・削除する情報はありません。</li>
+    <li>開発者は情報を収集しないため、開発者側で保管・削除する情報はありません。広告 SDK が Google へ送信した情報は、Google のポリシーに従って保管されます。</li>
   </ul>
 
   <h2>5. 子どもの情報</h2>
-  <p>本アプリは子どもを対象としておらず、子どもを含む誰の情報も収集しません。</p>
+  <p>本アプリは子どもを対象としていません。開発者は子どもを含め、誰の情報も収集しません。</p>
 
   <h2>6. ポリシーの変更</h2>
   <p>本ポリシーを変更する場合は、このページに掲載し、下記の施行日を更新します。アプリが処理する情報の種類や目的が変わる場合は、アプリの更新内容でもお知らせします。</p>
@@ -259,7 +295,7 @@ a{color:var(--accent)}
   <p>個人情報保護責任者: NMTT Co.<br>
   メール: <a href="mailto:mcstarbig@gmail.com">mcstarbig@gmail.com</a></p>
 
-  <p class="meta">施行日: 2026年11月22日 · 以前のポリシー(2026年4月12日)は広告を含んでいた旧バージョンのアプリに関するものです。アプリ 1.1.0 で広告は完全に削除されました。</p>
+  <p class="meta">施行日: 2026年11月29日 · 以前のポリシー(2026年11月22日)は、広告がなかったアプリ 1.1.0〜1.4.x に関するものです。アプリ 1.5.0 から広告が含まれます。</p>
 </section>
 </div>
 
