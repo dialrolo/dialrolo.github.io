@@ -61,10 +61,10 @@ li ul{margin:4px 0 4px;padding-left:20px}
   <div class="summary">
     <strong>요약</strong>
     <ul>
-      <li>DialRolo는 통화기록과 연락처를 <b>이 휴대폰 안에서만</b> 처리하며, 개발자나 외부 서버로 보내지 않습니다.</li>
+      <li>DialRolo는 통화기록을 <b>이 휴대폰 안에서만</b> 처리하며, 개발자나 외부 서버로 보내지 않습니다. 연락처에는 접근하지 않습니다.</li>
       <li>앱 1.5.0부터 무료로 제공하기 위해 Google AdMob 광고를 표시합니다. 광고를 위해 Google이 광고 ID 같은 기기 정보를 수집할 수 있습니다.</li>
-      <li>광고에는 통화기록, 연락처, 백업 파일의 어떤 내용도 전달되지 않습니다.</li>
-      <li>개발자는 사용자의 통화기록, 연락처, 백업 파일에 접근할 수 없습니다.</li>
+      <li>광고에는 통화기록과 백업 파일의 어떤 내용도 전달되지 않습니다.</li>
+      <li>개발자는 사용자의 통화기록과 백업 파일에 접근할 수 없습니다.</li>
     </ul>
   </div>
 
@@ -74,19 +74,18 @@ li ul{margin:4px 0 4px;padding-left:20px}
   <p>앱은 아래 권한을 사용자가 허용한 경우에만, 적힌 목적으로만 사용합니다.</p>
   <div class="tablewrap"><table>
     <tr><th>권한</th><th>읽거나 쓰는 정보</th><th>목적</th></tr>
-    <tr><td>통화기록 읽기<br>(READ_CALL_LOG)</td><td>통화 날짜·시간, 상대방 번호, 통화 종류(수신·발신·부재중 등), 통화 시간, 삼성 기기의 통화 메모</td><td>휴대폰의 통화기록이 지워지기 전에 앱 안에 계속 보관(백업)하고, 보관한 기록으로 통화 요약과 통계를 보여 주기 위해</td></tr>
+    <tr><td>통화기록 읽기<br>(READ_CALL_LOG)</td><td>통화 날짜·시간, 상대방 번호, 통화기록에 함께 저장된 상대방 이름, 통화 종류(수신·발신·부재중 등), 통화 시간, 삼성 기기의 통화 메모</td><td>휴대폰의 통화기록이 지워지기 전에 앱 안에 계속 보관(백업)하고, 보관한 기록으로 통화 요약과 통계를 보여 주기 위해</td></tr>
     <tr><td>통화기록 쓰기<br>(WRITE_CALL_LOG)</td><td>백업 파일에 담긴 통화기록</td><td>사용자가 복원 화면에서 "전화 앱 통화기록에도 복원"을 선택하고 확인 창에서 [복원]을 누른 경우에만, 백업한 기록을 휴대폰 기본 전화 앱의 통화기록에 되살리기 위해. 그 외에는 시스템 통화기록을 수정하거나 삭제하지 않습니다.</td></tr>
-    <tr><td>연락처 읽기<br>(READ_CONTACTS)</td><td>연락처 이름, 전화번호, 사진, 회사명, 즐겨찾기 여부</td><td>통화기록에 상대방 이름과 사진을 표시하고, 한동안 연락하지 않은 사람을 찾아 주기 위해. 연락처를 수정하거나 삭제하지 않습니다.</td></tr>
     <tr><td>알림<br>(POST_NOTIFICATIONS)</td><td>—</td><td>자동 백업 결과(성공·실패)를 알려 주기 위해</td></tr>
-    <tr><td>인터넷<br>(INTERNET, ACCESS_NETWORK_STATE)</td><td>네트워크 연결 상태</td><td>광고를 불러오기 위해. 통화기록과 연락처를 보내는 데 쓰지 않습니다.</td></tr>
+    <tr><td>인터넷<br>(INTERNET, ACCESS_NETWORK_STATE)</td><td>네트워크 연결 상태</td><td>광고를 불러오기 위해. 통화기록을 보내는 데 쓰지 않습니다.</td></tr>
     <tr><td>광고 ID<br>(AD_ID)</td><td>기기의 광고 ID</td><td>광고 표시와 성과 측정, 부정 클릭 방지를 위해</td></tr>
   </table></div>
-  <p>권한을 허용하지 않아도 앱을 열 수 있으며, 해당 권한이 필요한 기능만 사용할 수 없습니다. 권한은 언제든 휴대폰 <b>설정 → 애플리케이션 → DialRolo → 권한</b>에서 철회할 수 있습니다. 인터넷과 광고 ID 권한은 설치할 때 자동으로 허용되며 따로 묻지 않습니다.</p>
+  <p>권한을 허용하지 않아도 앱을 열 수 있으며, 해당 권한이 필요한 기능만 사용할 수 없습니다. 권한은 언제든 휴대폰 <b>설정 → 애플리케이션 → DialRolo → 권한</b>에서 철회할 수 있습니다. 인터넷과 광고 ID 권한은 설치할 때 자동으로 허용되며 따로 묻지 않습니다. 앱 1.5.0부터 연락처 권한을 쓰지 않습니다. 이전 버전에서 연락처 권한으로 받아 둔 이름은 업데이트 후 처음 실행할 때 해당 통화기록에 한 번 옮겨 적고, 연락처 정보와 사진은 앱에서 삭제합니다.</p>
 
   <h2>2. 저장 위치와 보호</h2>
   <div class="tablewrap"><table>
     <tr><th>정보</th><th>저장 위치</th><th>보호 방식</th></tr>
-    <tr><td>보관한 통화기록, 연락처 정보, 앱 설정</td><td>휴대폰 안의 앱 전용 저장 공간</td><td>Android가 다른 앱의 접근을 차단합니다. 앱 내부 데이터베이스 자체는 별도로 암호화하지 않으며, 휴대폰의 기기 암호화(화면 잠금)로 보호됩니다.</td></tr>
+    <tr><td>보관한 통화기록(상대방 이름 포함), 앱 설정</td><td>휴대폰 안의 앱 전용 저장 공간</td><td>Android가 다른 앱의 접근을 차단합니다. 앱 내부 데이터베이스 자체는 별도로 암호화하지 않으며, 휴대폰의 기기 암호화(화면 잠금)로 보호됩니다.</td></tr>
     <tr><td>백업 파일(.rolo)</td><td>사용자가 직접 고른 폴더(내 파일, 구글 드라이브 등)</td><td>사용자가 정한 비밀번호로 AES-256-GCM 암호화됩니다. 비밀번호나 16자리 복구 코드 없이는 열 수 없습니다.</td></tr>
     <tr><td>자동 백업용 열쇠</td><td>Android Keystore</td><td>기기 보안 영역에 봉인되어 다른 앱이나 사람이 꺼낼 수 없습니다.</td></tr>
     <tr><td>백업 비밀번호</td><td>저장하지 않음</td><td>—</td></tr>
@@ -94,7 +93,7 @@ li ul{margin:4px 0 4px;padding-left:20px}
 
   <h2>3. 외부 전송과 제3자 제공</h2>
   <ul>
-    <li>통화기록, 연락처, 백업 파일, 앱이 계산한 통계는 휴대폰 밖으로 전송하지 않습니다.</li>
+    <li>통화기록, 백업 파일, 앱이 계산한 통계는 휴대폰 밖으로 전송하지 않습니다.</li>
     <li><b>광고.</b> 앱은 Google LLC의 Google 모바일 광고 SDK(AdMob)와 사용자 메시징 플랫폼(UMP)을 사용합니다. 이 SDK는 광고 게재, 광고 성과 측정, 부정 행위 방지를 위해 다음 정보를 수집해 Google로 보냅니다. 전송은 암호화(TLS)됩니다.
       <ul>
         <li>IP 주소 (대략적인 위치 추정에 쓰일 수 있음)</li>
@@ -134,7 +133,7 @@ li ul{margin:4px 0 4px;padding-left:20px}
   <p>개인정보 보호책임자: NMTT Co.<br>
   이메일: <a href="mailto:mcstarbig@gmail.com">mcstarbig@gmail.com</a></p>
 
-  <p class="meta">시행일: 2026년 11월 29일 · 이전 방침(2026년 11월 22일)은 광고가 없던 앱 1.1.0~1.4.x에 해당합니다. 앱 1.5.0부터 광고가 포함됩니다.</p>
+  <p class="meta">시행일: 2026년 11월 30일 · 이전 방침(2026년 11월 22일)은 광고가 없던 앱 1.1.0~1.4.x에 해당합니다. 앱 1.5.0부터 광고가 포함되고 연락처 권한을 쓰지 않습니다.</p>
 </section>
 
 <!-- ===================== English ===================== -->
@@ -142,10 +141,10 @@ li ul{margin:4px 0 4px;padding-left:20px}
   <div class="summary">
     <strong>Summary</strong>
     <ul>
-      <li>DialRolo processes your call log and contacts <b>only on this phone</b> and never sends them to the developer or any server.</li>
+      <li>DialRolo processes your call log <b>only on this phone</b> and never sends it to the developer or any server. The app does not access your contacts.</li>
       <li>Starting with version 1.5.0, the app shows Google AdMob ads to stay free. To serve ads, Google may collect device information such as the advertising ID.</li>
-      <li>No part of your call log, contacts or backup files is passed to ads.</li>
-      <li>The developer cannot access your call log, contacts or backup files.</li>
+      <li>No part of your call log or backup files is passed to ads.</li>
+      <li>The developer cannot access your call log or backup files.</li>
     </ul>
   </div>
 
@@ -155,19 +154,18 @@ li ul{margin:4px 0 4px;padding-left:20px}
   <p>The app uses the permissions below only after you allow them, and only for the stated purposes.</p>
   <div class="tablewrap"><table>
     <tr><th>Permission</th><th>Information read or written</th><th>Purpose</th></tr>
-    <tr><td>Read call log<br>(READ_CALL_LOG)</td><td>Call date and time, phone number, call type (incoming, outgoing, missed, etc.), call duration, call memos on Samsung devices</td><td>To keep (back up) your call history inside the app before the phone deletes it, and to show call summaries and statistics from the kept records</td></tr>
+    <tr><td>Read call log<br>(READ_CALL_LOG)</td><td>Call date and time, phone number, the caller's name saved with the call log, call type (incoming, outgoing, missed, etc.), call duration, call memos on Samsung devices</td><td>To keep (back up) your call history inside the app before the phone deletes it, and to show call summaries and statistics from the kept records</td></tr>
     <tr><td>Write call log<br>(WRITE_CALL_LOG)</td><td>Call records contained in your backup file</td><td>Only when you choose "Also restore to the Phone app call history" on the restore screen and tap [Restore] in the confirmation dialog, to bring backed-up records back into your phone's built-in call history. The app never otherwise changes or deletes the system call log.</td></tr>
-    <tr><td>Read contacts<br>(READ_CONTACTS)</td><td>Contact name, phone number, photo, company, starred status</td><td>To show names and photos in your call history and to find people you haven't contacted for a while. The app never changes or deletes contacts.</td></tr>
     <tr><td>Notifications<br>(POST_NOTIFICATIONS)</td><td>—</td><td>To tell you whether an automatic backup succeeded or failed</td></tr>
-    <tr><td>Internet<br>(INTERNET, ACCESS_NETWORK_STATE)</td><td>Network connection status</td><td>To load ads. Never used to send your call log or contacts.</td></tr>
+    <tr><td>Internet<br>(INTERNET, ACCESS_NETWORK_STATE)</td><td>Network connection status</td><td>To load ads. Never used to send your call log.</td></tr>
     <tr><td>Advertising ID<br>(AD_ID)</td><td>The device advertising ID</td><td>To show and measure ads and prevent invalid clicks</td></tr>
   </table></div>
-  <p>You can open the app without granting these permissions; only the features that need them will be unavailable. You can revoke permissions at any time in <b>Settings → Apps → DialRolo → Permissions</b>. The internet and advertising ID permissions are granted at install and are not asked for separately.</p>
+  <p>You can open the app without granting these permissions; only the features that need them will be unavailable. You can revoke permissions at any time in <b>Settings → Apps → DialRolo → Permissions</b>. The internet and advertising ID permissions are granted at install and are not asked for separately. From version 1.5.0 the app no longer uses the contacts permission. Names that earlier versions read from your contacts are copied once into the matching call records on the first launch after the update, and the contact information and photos are then deleted from the app.</p>
 
   <h2>2. Where data is stored and how it is protected</h2>
   <div class="tablewrap"><table>
     <tr><th>Data</th><th>Location</th><th>Protection</th></tr>
-    <tr><td>Kept call history, contact details, app settings</td><td>The app's private storage on your phone</td><td>Android blocks access by other apps. The app's internal database is not separately encrypted; it is protected by your phone's device encryption (screen lock).</td></tr>
+    <tr><td>Kept call history (including names), app settings</td><td>The app's private storage on your phone</td><td>Android blocks access by other apps. The app's internal database is not separately encrypted; it is protected by your phone's device encryption (screen lock).</td></tr>
     <tr><td>Backup files (.rolo)</td><td>A folder you choose (My Files, Google Drive, etc.)</td><td>Encrypted with AES-256-GCM using a password you set. They cannot be opened without the password or the 16-character recovery code.</td></tr>
     <tr><td>Key for automatic backup</td><td>Android Keystore</td><td>Sealed in the device's secure hardware; it cannot be extracted by other apps or people.</td></tr>
     <tr><td>Backup password</td><td>Not stored</td><td>—</td></tr>
@@ -175,7 +173,7 @@ li ul{margin:4px 0 4px;padding-left:20px}
 
   <h2>3. Transfer and sharing</h2>
   <ul>
-    <li>Your call log, contacts, backup files and the statistics the app calculates are never sent off the phone.</li>
+    <li>Your call log, backup files and the statistics the app calculates are never sent off the phone.</li>
     <li><b>Ads.</b> The app uses the Google Mobile Ads SDK (AdMob) and the User Messaging Platform (UMP) from Google LLC. To serve ads, measure ad performance and prevent fraud, these SDKs collect the following and send it to Google, encrypted in transit (TLS):
       <ul>
         <li>IP address (may be used to estimate general location)</li>
@@ -214,7 +212,7 @@ li ul{margin:4px 0 4px;padding-left:20px}
   <p>Privacy contact: NMTT Co.<br>
   Email: <a href="mailto:mcstarbig@gmail.com">mcstarbig@gmail.com</a></p>
 
-  <p class="meta">Effective date: November 29, 2026 · The previous policy (November 22, 2026) covers versions 1.1.0 to 1.4.x, which had no ads. Ads are included from version 1.5.0.</p>
+  <p class="meta">Effective: 30 November 2026 · The previous policy (22 November 2026) covers versions 1.1.0 to 1.4.x, which had no ads. From version 1.5.0 the app includes ads and does not use the contacts permission.</p>
 </section>
 
 <!-- ===================== 日本語 ===================== -->
@@ -222,10 +220,10 @@ li ul{margin:4px 0 4px;padding-left:20px}
   <div class="summary">
     <strong>概要</strong>
     <ul>
-      <li>DialRolo は通話履歴と連絡先を<b>この端末の中だけ</b>で処理し、開発者や外部サーバーへ送信しません。</li>
+      <li>DialRolo は通話履歴を<b>この端末の中だけ</b>で処理し、開発者や外部サーバーへ送信しません。連絡先にはアクセスしません。</li>
       <li>アプリ 1.5.0 から、無料で提供するために Google AdMob の広告を表示します。広告の配信のため、Google が広告 ID などの端末情報を収集することがあります。</li>
-      <li>通話履歴、連絡先、バックアップファイルの内容が広告に渡されることは一切ありません。</li>
-      <li>開発者はユーザーの通話履歴、連絡先、バックアップファイルにアクセスできません。</li>
+      <li>通話履歴とバックアップファイルの内容が広告に渡されることは一切ありません。</li>
+      <li>開発者はユーザーの通話履歴とバックアップファイルにアクセスできません。</li>
     </ul>
   </div>
 
@@ -235,19 +233,18 @@ li ul{margin:4px 0 4px;padding-left:20px}
   <p>本アプリは、ユーザーが許可した場合にのみ、以下の目的に限って権限を使用します。</p>
   <div class="tablewrap"><table>
     <tr><th>権限</th><th>読み取り・書き込みする情報</th><th>目的</th></tr>
-    <tr><td>通話履歴の読み取り<br>(READ_CALL_LOG)</td><td>通話の日時、相手の電話番号、通話の種類(着信・発信・不在着信など)、通話時間、Samsung 端末の通話メモ</td><td>端末の通話履歴が削除される前にアプリ内に保管(バックアップ)し、保管した記録から通話の概要と統計を表示するため</td></tr>
+    <tr><td>通話履歴の読み取り<br>(READ_CALL_LOG)</td><td>通話の日時、相手の電話番号、通話履歴に一緒に保存された相手の名前、通話の種類(着信・発信・不在着信など)、通話時間、Samsung 端末の通話メモ</td><td>端末の通話履歴が削除される前にアプリ内に保管(バックアップ)し、保管した記録から通話の概要と統計を表示するため</td></tr>
     <tr><td>通話履歴の書き込み<br>(WRITE_CALL_LOG)</td><td>バックアップファイルに含まれる通話履歴</td><td>復元画面で「電話アプリの通話履歴にも復元」を選び、確認画面で[復元]を押した場合に限り、バックアップした履歴を端末の標準電話アプリに戻すため。それ以外でシステムの通話履歴を変更・削除することはありません。</td></tr>
-    <tr><td>連絡先の読み取り<br>(READ_CONTACTS)</td><td>連絡先の名前、電話番号、写真、会社名、お気に入り</td><td>通話履歴に相手の名前と写真を表示し、しばらく連絡していない人を見つけるため。連絡先を変更・削除することはありません。</td></tr>
     <tr><td>通知<br>(POST_NOTIFICATIONS)</td><td>—</td><td>自動バックアップの結果(成功・失敗)をお知らせするため</td></tr>
-    <tr><td>インターネット<br>(INTERNET, ACCESS_NETWORK_STATE)</td><td>ネットワークの接続状態</td><td>広告を読み込むため。通話履歴や連絡先の送信には使いません。</td></tr>
+    <tr><td>インターネット<br>(INTERNET, ACCESS_NETWORK_STATE)</td><td>ネットワークの接続状態</td><td>広告を読み込むため。通話履歴の送信には使いません。</td></tr>
     <tr><td>広告 ID<br>(AD_ID)</td><td>端末の広告 ID</td><td>広告の表示と効果測定、不正なクリックの防止のため</td></tr>
   </table></div>
-  <p>権限を許可しなくてもアプリは開けますが、その権限が必要な機能は使えません。権限は端末の<b>設定 → アプリ → DialRolo → 権限</b>からいつでも取り消せます。インターネットと広告 ID の権限はインストール時に自動で許可され、個別には確認されません。</p>
+  <p>権限を許可しなくてもアプリは開けますが、その権限が必要な機能は使えません。権限は端末の<b>設定 → アプリ → DialRolo → 権限</b>からいつでも取り消せます。インターネットと広告 ID の権限はインストール時に自動で許可され、個別には確認されません。アプリ 1.5.0 から連絡先の権限は使いません。以前のバージョンで連絡先の権限により取得した名前は、更新後の初回起動時に該当する通話履歴へ一度だけ書き写し、連絡先の情報と写真はアプリから削除します。</p>
 
   <h2>2. 保存場所と保護</h2>
   <div class="tablewrap"><table>
     <tr><th>情報</th><th>保存場所</th><th>保護方法</th></tr>
-    <tr><td>保管した通話履歴、連絡先情報、アプリ設定</td><td>端末内のアプリ専用領域</td><td>Android が他のアプリからのアクセスを遮断します。アプリ内部のデータベース自体は個別に暗号化しておらず、端末の暗号化(画面ロック)で保護されます。</td></tr>
+    <tr><td>保管した通話履歴(相手の名前を含む)、アプリ設定</td><td>端末内のアプリ専用領域</td><td>Android が他のアプリからのアクセスを遮断します。アプリ内部のデータベース自体は個別に暗号化しておらず、端末の暗号化(画面ロック)で保護されます。</td></tr>
     <tr><td>バックアップファイル(.rolo)</td><td>ユーザーが選んだフォルダ(マイファイル、Google ドライブなど)</td><td>ユーザーが設定したパスワードで AES-256-GCM により暗号化されます。パスワードまたは16桁の復旧コードがなければ開けません。</td></tr>
     <tr><td>自動バックアップ用の鍵</td><td>Android Keystore</td><td>端末のセキュア領域に封印され、他のアプリや人が取り出すことはできません。</td></tr>
     <tr><td>バックアップのパスワード</td><td>保存しません</td><td>—</td></tr>
@@ -255,7 +252,7 @@ li ul{margin:4px 0 4px;padding-left:20px}
 
   <h2>3. 外部送信と第三者提供</h2>
   <ul>
-    <li>通話履歴、連絡先、バックアップファイル、アプリが計算した統計は端末の外へ送信しません。</li>
+    <li>通話履歴、バックアップファイル、アプリが計算した統計は端末の外へ送信しません。</li>
     <li><b>広告。</b>本アプリは Google LLC の Google Mobile Ads SDK(AdMob)とユーザー メッセージング プラットフォーム(UMP)を使用します。これらの SDK は、広告の配信、広告効果の測定、不正行為の防止のために次の情報を収集し、Google へ送信します。送信は暗号化(TLS)されます。
       <ul>
         <li>IP アドレス(おおよその位置の推定に使われることがあります)</li>
@@ -295,7 +292,7 @@ li ul{margin:4px 0 4px;padding-left:20px}
   <p>個人情報保護責任者: NMTT Co.<br>
   メール: <a href="mailto:mcstarbig@gmail.com">mcstarbig@gmail.com</a></p>
 
-  <p class="meta">施行日: 2026年11月29日 · 以前のポリシー(2026年11月22日)は、広告がなかったアプリ 1.1.0〜1.4.x に関するものです。アプリ 1.5.0 から広告が含まれます。</p>
+  <p class="meta">施行日: 2026年11月30日 · 以前のポリシー(2026年11月22日)は、広告がなかったアプリ 1.1.0〜1.4.x に関するものです。アプリ 1.5.0 から広告が含まれ、連絡先の権限は使いません。</p>
 </section>
 </div>
 
